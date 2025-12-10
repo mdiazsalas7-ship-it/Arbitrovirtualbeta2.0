@@ -1,0 +1,76 @@
+/*
+ * Archivo: style.css (o index.css)
+ * Versión Final: Incluye Tailwind y Reglas de Aislamiento de Impresión.
+ */
+
+/* Directivas básicas de Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fuentes globales y selección */
+h1, h2, h3, h4, p, span, button, a {
+    font-family: 'Lato', sans-serif;
+    /* Asegura que el color de la selección de texto en la app sea naranja */
+    ::selection {
+        background-color: #FBBF24; 
+        color: #1F2937;
+    }
+}
+
+/* Regla especial para los iconos de Lucide (SVG) */
+svg {
+    stroke-width: 2;
+}
+
+/* ========================================================= */
+/* 🖨️ AISLAMIENTO DE IMPRESIÓN (SOLUCIÓN DEFINITIVA PARA PDF) */
+/* ========================================================= */
+
+@media print {
+    /* 1. Oculta ABSOLUTAMENTE TODO LO QUE NO SEA LA HOJA DE INFORME */
+    /* Este es el truco más fuerte para anular el diseño de la app y solo mostrar el reporte. */
+    body > * {
+        visibility: hidden; 
+        display: none !important;
+    }
+
+    /* 2. FUERZA LA HOJA DE INFORME A SER VISIBLE Y OCUPAR LA PÁGINA */
+    #print-area {
+        visibility: visible !important; 
+        display: block !important;
+        
+        /* Aísla y posiciona el informe en la esquina superior */
+        position: absolute !important; 
+        top: 0 !important;
+        left: 0 !important;
+        
+        /* Asegura que ocupe todo el ancho sin límites */
+        width: 100% !important; 
+        height: auto !important;
+        
+        /* Limpieza de estilos de pantalla para el PDF */
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 40px 60px !important; /* Margen de documento */
+    }
+
+    /* 3. Estilo del documento final (Asegurando fondo blanco) */
+    .bg-slate-50, .bg-white {
+        background-color: white !important;
+    }
+    
+    /* 4. Oculta elementos decorativos y de navegación */
+    .print\:hidden, .no-print {
+        display: none !important;
+    }
+    
+    /* 5. Fuerza la estructura de impresión para que el reporte fluya */
+    .w-full.max-w-md, .h-full.overflow-y-auto {
+        width: 100% !important;
+        max-width: none !important;
+        overflow: visible !important;
+        height: auto !important;
+    }
+}

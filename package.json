@@ -1,0 +1,27 @@
+{
+  "name": "react-ts",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@types/react": "19.2.6",
+    "@types/react-dom": "19.2.3",
+    "canvg": "^4.0.3",
+    "clsx": "2.1.1",
+    "dompurify": "^3.3.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "3.0.4",
+    "lucide-react": "0.554.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "tailwind-merge": "3.4.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test --env=jsdom",
+    "eject": "react-scripts eject"
+  },
+  "devDependencies": {
+    "react-scripts": "latest"
+  }
+}
